@@ -1,0 +1,71 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block body %}
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'assets/img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Applicants</h2>
+                            <p style="color:white;">For Job: {{ job.title }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-top-border section-padding">
+        <div class="container">
+            <h3 class="mb-30">List of Applicants</h3>
+            <div class="progress-table-wrap">
+                <div class="progress-table">
+                    <div class="table-head">
+                        <div class="serial">#</div>
+                        <div class="country">Applicant Name</div>
+                        <div class="visit">Email Address</div>
+                        <div class="percentage">Date Applied</div>
+                        <div class="visit">Action</div>
+                    </div>
+                    
+                    {% for app in applicants %}
+                    <div class="table-row">
+                        <div class="serial">{{ forloop.counter }}</div>
+                        <div class="country">
+                            <a href="{% url 'profile_view_others' app.applicant.id %}" style="color: #fb246a; font-weight: bold;">
+                                {{ app.applicant.first_name }} {{ app.applicant.last_name }}
+                            </a>
+                        </div>
+                        <div class="visit">{{ app.applicant.email }}</div>
+                        <div class="percentage">{{ app.applied_at|date:"d M Y" }}</div>
+                        <div class="visit">
+                            {% if app.cv %}
+                                <a href="{{ app.cv.url }}" class="genric-btn primary small" target="_blank" download>
+                                    Download CV
+                                </a>
+                            {% else %}
+                                <span>No CV</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="table-row">
+                        <div class="serial"></div>
+                        <div class="country">No applicants found yet.</div>
+                        <div class="visit"></div>
+                        <div class="percentage"></div>
+                        <div class="visit"></div>
+                    </div>
+                    {% endfor %}
+                    
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <a href="{% url 'recruiter_dashboard' %}" class="genric-btn default">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+{% endblock body %}

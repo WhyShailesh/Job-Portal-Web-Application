@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Register - JobFinder</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/slicknav.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/price_rangs.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+    
+    <style>
+        /* Custom fix for the register button visibility */
+        .register-btn {
+            background-color: #fb246a !important; /* JobPortal Theme Color */
+            color: #fff !important;
+            border: 1px solid #fb246a;
+            width: 100%;
+            padding: 15px;
+            cursor: pointer;
+        }
+        .register-btn:hover {
+            background-color: #d11f5a !important;
+            color: #fff !important;
+        }
+        .login-link {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .form-label {
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 500;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="{% static 'assets/img/logo/logo.png' %}" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center"
+             data-background="{% static 'assets/img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Namaste! Join Us</h2>
+                            <p>Register as a Recruiter or Job Seeker</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="login-area section-padding">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8">
+            <div class="contact-form contact-form--login">
+              <div class="card shadow-sm">
+                <div class="card-body p-4">
+                  
+                  {% if messages %}
+                      {% for message in messages %}
+                          <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show" role="alert">
+                              <strong>{{ message }}</strong>
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      {% endfor %}
+                  {% endif %}
+                  <h4 class="mb-4 text-center">Create Account</h4>
+
+                  <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label" style="font-size: 1.1em;"><strong>I want to register as:</strong></label>
+                        <div style="width: 100%;">
+                            {{ form.user_type }}
+                        </div>
+                    </div>
+                      <br>
+                      <br>
+                    <div class="mb-3">
+                        <label class="form-label">Username (Unique)</label>
+                        {{ form.username }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label">First Name</label>
+                          {{ form.first_name }}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label">Last Name</label>
+                          {{ form.last_name }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label">Email Address</label>
+                      {{ form.email }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label">Password</label>
+                          {{ form.password }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label">Confirm Password</label>
+                          {{ form.confirm_password }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                      <button class="button boxed-btn register-btn" type="submit">Register Now</button>
+                    </div>
+
+                    <p class="mt-4 text-center" style="color: #000;">
+                        Already have an account? <a href="{% url 'login' %}" class="login-link">Login here</a>
+                    </p>
+                  </form>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 offset-lg-1 d-none d-lg-block">
+            <div class="media contact-info">
+              <span class="contact-info__icon"><i class="ti-home"></i></span>
+              <div class="media-body">
+                <h3>India Office.</h3>
+                <p>Mumbai, MH 400001</p>
+              </div>
+            </div>
+            <div class="media contact-info">
+              <span class="contact-info__icon"><i class="ti-tablet"></i></span>
+              <div class="media-body">
+                <h3>+91 98765 43210</h3>
+                <p>Mon to Fri 9am to 6pm</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<script src="{% static 'assets/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+<script src="{% static 'assets/js/vendor/jquery-1.12.4.min.js' %}"></script>
+<script src="{% static 'assets/js/popper.min.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/jquery.slicknav.min.js' %}"></script>
+<script src="{% static 'assets/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'assets/js/slick.min.js' %}"></script>
+<script src="{% static 'assets/js/price_rangs.js' %}"></script>
+<script src="{% static 'assets/js/wow.min.js' %}"></script>
+<script src="{% static 'assets/js/animated.headline.js' %}"></script>
+<script src="{% static 'assets/js/jquery.scrollUp.min.js' %}"></script>
+<script src="{% static 'assets/js/jquery.nice-select.min.js' %}"></script>
+<script src="{% static 'assets/js/jquery.sticky.js' %}"></script>
+<script src="{% static 'assets/js/jquery.magnific-popup.js' %}"></script>
+<script src="{% static 'assets/js/contact.js' %}"></script>
+<script src="{% static 'assets/js/jquery.form.js' %}"></script>
+<script src="{% static 'assets/js/jquery.validate.min.js' %}"></script>
+<script src="{% static 'assets/js/mail-script.js' %}"></script>
+<script src="{% static 'assets/js/jquery.ajaxchimp.min.js' %}"></script>
+<script src="{% static 'assets/js/plugins.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>
+{% endblock body %}

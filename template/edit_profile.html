@@ -1,0 +1,84 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block body %}
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'assets/img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Edit Profile</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="job-post-company pt-120 pb-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8">
+                    <div class="card p-5 shadow-sm">
+                        <h4 class="mb-4">Update Your Information</h4>
+                        
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <h5 style="color: #fb246a;">Account Details</h5>
+                            <div class="form-group">
+                                <label>Username</label>
+                                {{ u_form.username }}
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>First Name</label>
+                                    {{ u_form.first_name }}
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Last Name</label>
+                                    {{ u_form.last_name }}
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                {{ u_form.email }}
+                            </div>
+
+                            <hr>
+
+                            <h5 style="color: #fb246a;">Profile Details</h5>
+                            
+                            <div class="form-group">
+                                <label>Profile Image</label><br>
+                                {{ p_form.profile_image }}
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Gender</label>
+                                    {{ p_form.gender }}
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Phone Number</label>
+                                    {{ p_form.phone }}
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bio / About Me</label>
+                                {{ p_form.bio }}
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn head-btn1">Save Changes</button>
+                                <a href="{% url 'profile' %}" class="btn head-btn2 ml-2">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

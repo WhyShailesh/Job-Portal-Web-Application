@@ -1,0 +1,114 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block body %}
+    <style>
+        .custom-edit-btn {
+            background: #fb246a;
+            color: #fff !important;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0px 5px 15px rgba(251, 36, 106, 0.2);
+            border: none;
+        }
+        .custom-edit-btn:hover {
+            background: #d11f5a;
+            box-shadow: 0px 5px 20px rgba(251, 36, 106, 0.4);
+            transform: translateY(-2px);
+        }
+        .profile-img-container {
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            overflow: hidden; 
+            border: 3px solid #f0f0f0;
+            margin-right: 20px;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'assets/img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>{{ user_obj.first_name }}'s Profile</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="job-post-company pt-120 pb-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-8">
+                    
+                    <div class="single-job-items mb-50" style="align-items: center;">
+                        <div class="job-items">
+                            <div class="profile-img-container">
+                                {% if user_obj.userprofile.profile_image %}
+                                    <img src="{{ user_obj.userprofile.profile_image.url }}" alt="Profile Pic">
+                                {% else %}
+                                    <img src="{% static 'assets/img/icon/job-list1.png' %}" alt="Default">
+                                {% endif %}
+                            </div>
+                            
+                            <div class="job-tittle">
+                                <a href="#">
+                                    <h4>{{ user_obj.first_name }} {{ user_obj.last_name }}</h4>
+                                </a>
+                                <ul>
+                                    <li><strong>Username:</strong> {{ user_obj.username }}</li>
+                                    <li><strong>Email:</strong> {{ user_obj.email }}</li>
+                                    <li><i class="fas fa-briefcase"></i> {{ user_obj.userprofile.user_type|title }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        {% if user_obj == request.user %}
+                        <div class="items-link f-right">
+                            <a href="{% url 'edit_profile' %}" class="custom-edit-btn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="job-post-details">
+                        <div class="post-details1 mb-50">
+                            <div class="small-section-tittle">
+                                <h4>About Me</h4>
+                            </div>
+                            
+                            <div class="row mb-4" style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+                                <div class="col-md-6">
+                                    <p class="mb-2"><i class="fas fa-venus-mars" style="color: #fb246a; margin-right: 10px;"></i> <strong>Gender:</strong> {{ user_obj.userprofile.gender|default:"Not specified" }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2"><i class="fas fa-phone" style="color: #fb246a; margin-right: 10px;"></i> <strong>Phone:</strong> {{ user_obj.userprofile.phone|default:"Not provided" }}</p>
+                                </div>
+                            </div>
+
+                            <p style="font-size: 16px; line-height: 1.8;">
+                                {{ user_obj.userprofile.bio|default:"No bio added yet. Click 'Edit Profile' to introduce yourself!"|linebreaks }}
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

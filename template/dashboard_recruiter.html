@@ -1,0 +1,113 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block body %}
+    <div class="slider-area ">
+        <div class="single-slider section-overly slider-height2 d-flex align-items-center" data-background="{% static 'assets/img/hero/about.jpg' %}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap text-center">
+                            <h2>Recruiter Dashboard</h2>
+                            <p style="color:white; font-size:18px;">Manage your Job Postings and Applicants</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="job-listing-area pt-120 pb-120">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-xl-3 col-lg-3 col-md-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="small-section-tittle2 mb-45">
+                                <div class="ion">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="12px">
+                                    <path fill-rule="evenodd" fill="rgb(27, 207, 107)" d="M7.778,12.000 L12.222,12.000 L12.222,10.000 L7.778,10.000 L7.778,12.000 ZM-0.000,-0.000 L-0.000,2.000 L20.000,2.000 L20.000,-0.000 L-0.000,-0.000 ZM3.333,7.000 L16.667,7.000 L16.667,5.000 L3.333,5.000 L3.333,7.000 Z"/>
+                                    </svg>
+                                </div>
+                                <h4>Actions</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="job-category-listing mb-50" style="padding: 30px; border: 1px solid #ededed;">
+                        <div class="single-listing">
+                            <div class="small-section-tittle2">
+                                <h4>Quick Links</h4>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <a href="{% url 'add_job' %}" class="btn head-btn1 w-100" style="padding:20px;">
+                                    + Post New Job
+                                </a>
+                            </div>
+                            
+                            <div class="select-Categories">
+                                <p>Track your active listings and review new applications here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-9 col-lg-9 col-md-8">
+                    <section class="featured-job-area">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="count-job mb-35">
+                                        <span>You have posted {{ jobs.count }} Jobs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% for job in jobs %}
+                            <div class="single-job-items mb-30">
+                                <div class="job-items">
+                                    <div class="company-img">
+                                        <a href="#"><img src="{% static 'assets/img/icon/job-list2.png' %}" alt=""></a>
+                                    </div>
+                                    <div class="job-tittle job-tittle2">
+                                        <a href="#">
+                                            <h4>{{ job.title }}</h4>
+                                        </a>
+                                        <ul>
+                                            <li>{{ job.location }}</li>
+                                            <li><i class="fas fa-rupee-sign"></i> {{ job.salary_range }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="items-link items-link2 f-right">
+                                    <a href="{% url 'view_applicants' job.id %}" style="background: #4c4c4c; color: white;">View Applicants</a>
+                                    
+                                    {# Edit and Delete only shown to the recruiter who posted the job #}
+                                    {% if user.is_authenticated and job.recruiter == user %}
+                                        <a href="{% url 'edit_job' job.id %}" class="ml-2" style="background:#007bff;color:white;padding:8px 10px;border-radius:4px;text-decoration:none;margin-left:8px;">Edit</a>
+                                        <a href="{% url 'delete_job' job.id %}" class="ml-2" style="background:#dc3545;color:white;padding:8px 10px;border-radius:4px;text-decoration:none;margin-left:8px;">Delete</a>
+                                    {% endif %}
+
+                                    <span style="display:block;margin-top:8px;">Posted {{ job.posted_at|timesince }} ago</span>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="single-job-items mb-30">
+                                <div class="job-items">
+                                    <div class="job-tittle job-tittle2">
+                                        <h4>You haven't posted any jobs yet.</h4>
+                                        <p>Click "Post New Job" to get started!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock body %}
